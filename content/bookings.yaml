@@ -1,0 +1,230 @@
+# ─────────────────────────────────────────────────────────────
+# כל ההזמנות — סגורות ועתידיות.
+# כל הזמנה נכתבת פעם אחת, והאתר מציג אותה לבד בכל מקום רלוונטי:
+# דף הבית ("מה דחוף"), לוח ההזמנות, התקציב והיום במסלול.
+#
+# status:   paid    = שולם
+#           booked  = הוזמן (תשלום אולי בהמשך)
+#           todo    = צריך להזמין
+#           check   = לבירור, אולי לא יקרה
+# budget:   מזהה קטגוריה מתוך budget.yaml
+# cost:     עלות בפועל (₪) — רק כשסגור
+# estimate: הערכה (₪) — כשעוד לא סגור
+# bookBy:   חלון ההזמנה. due = תאריך יעד (לסידור ולהתראות)
+# deadlines: תאריכים קשיחים (ביטול חינם, חיובים)
+# days:     באילו ימים במסלול ההזמנה רלוונטית
+# ─────────────────────────────────────────────────────────────
+
+# ═══════════ טיסות ═══════════
+
+- id: flights
+  kind: flight
+  title: טיסות אל על
+  status: paid
+  budget: flights
+  cost: 37225
+  ref: X2T6LO
+  vendor: אל על
+  summary: Economy Flex · 2 מזוודות לנוסע
+  legs:
+    - code: LY77
+      from: תל אביב
+      to: אינצ׳ון
+      depart: 2027-04-14 23:45
+      arrive: 2027-04-15 15:20
+      note: טרמינל 1
+    - code: LY78
+      from: אינצ׳ון
+      to: תל אביב
+      depart: 2027-04-29 17:35
+      arrive: 2027-04-29 23:05
+  locked: סגור ולא נפתח מחדש — מחלקה, תאריכים, עצירות, חברות תעופה.
+  days: [2027-04-14, 2027-04-15, 2027-04-29]
+
+- id: domestic-flights
+  kind: flight
+  title: טיסות פנים גימפו ↔ ג׳ג׳ו
+  status: todo
+  budget: domestic-flights
+  estimate: 3750
+  summary: גימפו → ג׳ג׳ו ב-20.4 · ג׳ג׳ו → גימפו ב-26.4 · 7 נוסעים
+  bookBy: { label: "נובמבר–דצמבר 2026", due: 2026-12-31 }
+  days: [2027-04-20, 2027-04-26]
+
+# ═══════════ לינה ═══════════
+
+- id: casa
+  kind: lodging
+  title: MemoryMaison CASA
+  segment: seoul1
+  status: booked
+  budget: lodging-seoul1
+  cost: 11697
+  area: יונאם-דונג, מאפו-גו · סיאול
+  checkIn: 2027-04-15
+  checkOut: 2027-04-20
+  nights: 5
+  facts:
+    - 270 מ״ר · 5 חדרי שינה · 8 מיטות · 2 חדרי רחצה
+    - חצר · כיריים מאומתות
+    - 400 מ׳ מתחנת אוניברסיטת הונגיק · AREX ישיר לגימפו
+    - 5.0 מ-43 ביקורות · סופרהוסט · רישוי חוקי
+  why: 5 חדרים נפרדים = ילד שמתעורר ב-04:00 מג׳ט-לג לא מעיר את כל הבית.
+  nearby: CU / GS25 ב-2–3 דקות הליכה (לאמת סניף בנייבר מפות). החנות הראשונה = גם קניית T-Money לשבעה.
+  deadlines:
+    - { date: 2027-03-16, type: cancel, label: "ביטול חינם — CASA, יונאם-דונג" }
+  days: [2027-04-15, 2027-04-20]
+
+- id: jeju-villa
+  kind: lodging
+  title: Hue & Shim Private Villa
+  segment: jeju
+  status: booked
+  budget: lodging-jeju
+  cost: 9242
+  area: פיונגדה-רי, גוג׳ווה-אופ · ג׳ג׳ו, חוף מזרחי
+  checkIn: 2027-04-20
+  checkOut: 2027-04-26
+  nights: 6
+  times: צ׳ק-אין 16:00 · צ׳ק-אאוט 11:00
+  facts:
+    - 2 אגפי דופלקס · 4 חדרי שינה · 4 חדרי רחצה
+    - 2 מטבחים · 2 סלונים · 2 ג׳קוזי · מדורה בחורשת במבוק
+    - 5 דק׳ הליכה לחוף פיונגדה · חניה ל-7 מכוניות, חינם
+    - כביסה ומייבש חינם · אחסון מזוודות בקפה בקומה הראשונה (Time Damda, 10% הנחה)
+    - 4.94 מ-35 ביקורות · רישוי 구좌읍 제1173호
+  why: אין שום איסור בישול (נדיר!), והמארחת גרה 2 דקות משם — מזמינה עבורנו משלוחים, מוניות ומסעדות.
+  nearby: הנארו מארט + דאייסו בסהווה — 5 דקות נסיעה. אין סופר בהליכה.
+  priceNote: 6 × ₪2,026.76 פחות 24% הנחת שהייה ארוכה · ₪1,540 ללילה בפועל
+  deadlines:
+    - { date: 2027-04-11, type: charge, label: "חיוב ג׳ג׳ו ₪9,242" }
+    - { date: 2027-04-19, type: cancel, label: "ביטול חינם — וילה בג׳ג׳ו" }
+  days: [2027-04-20, 2027-04-26]
+
+- id: shindang
+  kind: lodging
+  title: Shindang Grand Joy
+  segment: seoul2
+  status: booked
+  budget: lodging-seoul2
+  cost: 3613
+  area: סינדאנג-דונג, ג׳ונג-גו · סיאול
+  checkIn: 2027-04-26
+  checkOut: 2027-04-29
+  nights: 3
+  facts:
+    - 3 חדרי שינה — לכל אחד חדר רחצה פרטי
+    - קומה 2 · מנעול חכם
+    - 30 שניות מתחנת סינדאנג · קווים 2 + 6
+    - תשלום בצ׳ק-אאוט
+  deadlines:
+    - { date: 2027-04-25, type: cancel, label: "ביטול חינם — סינדאנג" }
+  days: [2027-04-26, 2027-04-29]
+
+# ═══════════ רכב ותחבורה ═══════════
+
+- id: carnival
+  kind: car
+  title: קרניבל 9 מושבים בג׳ג׳ו
+  status: todo
+  budget: carnival
+  estimate: 3000
+  summary: 6 ימים · בנזין ולא LPG (מיכל הגז תופס את תא המטען). רישיון רגיל מכסה עד 9 מושבים, לא 11.
+  vendor: לוטה Rent-a-Car (המלאי הכי גדול) · חלופות — Trazy, Klook, Orcar, Jeju Angel Car
+  bookBy: { label: "נובמבר–דצמבר 2026", due: 2026-12-31 }
+  days: [2027-04-20, 2027-04-26]
+
+- id: pocheon-car
+  kind: car
+  title: רכב שכור ליום פוצ׳ון
+  status: todo
+  budget: pocheon-car
+  estimate: 500
+  summary: נהיגה עצמית (~₪350–500) במקום ואן עם נהג (₪1,300–1,800).
+  bookBy: { label: "פברואר 2027", due: 2027-02-28 }
+  days: [2027-04-19]
+
+- id: vans
+  kind: transfer
+  title: ואנים פרטיים
+  status: todo
+  budget: vans
+  estimate: 2500
+  summary: אינצ׳ון → הדירה (15.4) · הדירה → אינצ׳ון 13:00 (29.4) · מעברים לגימפו
+  bookBy: { label: "פברואר 2027", due: 2027-02-28 }
+  days: [2027-04-15, 2027-04-29]
+
+# ═══════════ אטרקציות ═══════════
+
+- id: jeep-tour
+  kind: activity
+  title: סיור ג׳יפים פתוחים בג׳ג׳ו
+  status: todo
+  budget: attractions
+  estimate: 1100
+  summary: ₪820–1,370 · Jeju Offroad, סיור פרטי
+  bookBy: { label: "פברואר 2027", due: 2027-02-28 }
+  module: jeep-seongsan
+
+- id: lotte-world
+  kind: activity
+  title: לוטה וורלד + Magic Pass
+  status: todo
+  budget: attractions
+  estimate: 2450
+  summary: ₪2,200–2,700 · בלי Magic Pass עומדים 90 דקות לכל מתקן
+  bookBy: { label: "מרץ–אפריל 2027", due: 2027-04-01 }
+  days: [2027-04-27]
+
+- id: seoul-sky
+  kind: activity
+  title: Seoul Sky
+  status: todo
+  budget: attractions
+  summary: שעה מוגדרת
+  bookBy: { label: "מרץ–אפריל 2027", due: 2027-04-01 }
+  days: [2027-04-18]
+
+- id: coex-aquarium
+  kind: activity
+  title: אקווריום COEX
+  status: todo
+  budget: attractions
+  bookBy: { label: "מרץ–אפריל 2027", due: 2027-04-01 }
+  days: [2027-04-18]
+
+- id: cooking-class
+  kind: activity
+  title: סדנת בישול פרטית
+  status: todo
+  budget: attractions
+  estimate: 1500
+  summary: ₪1,150–1,900
+  bookBy: { label: "מרץ–אפריל 2027", due: 2027-04-01 }
+  days: [2027-04-26]
+
+- id: namsan-cable
+  kind: activity
+  title: רכבל מגדל N
+  status: todo
+  budget: attractions
+  bookBy: { label: "מרץ–אפריל 2027", due: 2027-04-01 }
+  days: [2027-04-28]
+
+- id: park981
+  kind: activity
+  title: פארק 9.81 — סלוט בוקר
+  status: todo
+  budget: attractions
+  estimate: 950
+  bookBy: { label: "מרץ–אפריל 2027", due: 2027-04-01 }
+  module: park981
+
+- id: sihocookie
+  kind: activity
+  title: לוח פופ-אפים של sihocookie
+  status: check
+  budget: attractions
+  summary: לבדוק באינסטגרם @sihocookie — אופציה ל-18.4 בהיונדאי טרייד סנטר
+  bookBy: { label: "תחילת אפריל 2027", due: 2027-04-05 }
+  days: [2027-04-18]
