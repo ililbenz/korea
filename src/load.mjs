@@ -70,7 +70,9 @@ export function load() {
 
   // bookings
   const byId = new Map();
-  const STATUSES = ['paid', 'booked', 'todo', 'check'];
+  const DATE_BOUND = ['flight', 'lodging', 'car', 'transfer'];
+  const FLEX_LABEL = { flight: 'טיסה', lodging: 'מעבר לינה', car: 'רכב שכור', transfer: 'הסעה' };
+const STATUSES = ['paid', 'booked', 'todo', 'check'];
   const catIds = new Set(budget.categories.map((c) => c.id));
   for (const b of bookings) {
     if (!b.id) { err(`bookings.yaml: הזמנה בלי id (${b.title})`); continue; }
@@ -116,6 +118,7 @@ export function load() {
   for (const d of days) {
     if (d.date < trip.start || d.date > trip.end) err(`days/${d.file}: התאריך מחוץ לטיול`);
     if (!['locked', 'open', 'tbd'].includes(d.status)) err(`days/${d.file}: status לא מוכר "${d.status}" (locked / open / tbd)`);
+    if (d.flex != null && !['fixed', 'flexible'].includes(d.flex)) err(`days/${d.file}: flex לא מוכר "${d.flex}" (fixed / flexible)`);
     for (const s of d.schedule) if (s.booking && !byId.has(s.booking)) err(`days/${d.file}: booking לא קיים "${s.booking}" (${s.title})`);
   }
   for (const m of modules) if (m.date && !dayByDate.has(m.date)) err(`modules/${m.file}: date ${m.date} לא קיים במסלול`);
@@ -145,6 +148,13 @@ export function load() {
     const refs = new Set(d.schedule.map((s) => s.booking).filter(Boolean));
     d.bookings = bookings.filter((b) => refs.has(b.id) || b.days.includes(d.date));
     if (d.status === 'open' && d.modules.length) d.assigned = true;
+    // flexibility: a day is fixed by a closed date-bound booking (transport, lodging, or `dated: true`)
+    const bound = d.bookings.filter((b) => b.days.includes(d.date) && (DATE_BOUND.includes(b.kind) || b.dated));
+    const locks = bound.filter((b) => b.closed);
+    const why = (b) => FLEX_LABEL[b.kind] || b.title;
+    d.flexWhy = [...new Set(locks.map(why))];
+    d.flexPending = [...new Set(bound.filter((b) => !b.closed).map((b) => b.title))];
+    d.fixed = d.flex ? d.flex === 'fixed' : locks.length > 0;
   });
 
   // deadlines/timeline: everything that has a date we care about

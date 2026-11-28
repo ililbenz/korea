@@ -118,6 +118,13 @@ function home(m) {
 }
 
 // ── PLAN (itinerary) ────────────────────────────────────────────────────
+function flexLine(d) {
+  const why = d.fixed ? (d.flexWhy.length ? d.flexWhy : d.pesach ? ['ליל הסדר'] : []) : [];
+  if (d.fixed) return `<p class="flex-why">🔒 לא זז: ${why.map(esc).join(' · ') || 'נקבע ידנית'}</p>`;
+  const pend = d.flexPending.length ? ` יהפוך ללא גמיש אחרי שנקנה: ${d.flexPending.map(esc).join(' · ')}` : '';
+  return `<p class="flex-why">↔ אפשר להחליף עם יום גמיש אחר באותו מקטע.${pend}</p>`;
+}
+
 function dayCard(m, d) {
   const [stLabel, stCls] = d.status === 'open' && d.modules.length ? ['שובץ', 'ok'] : DAY_STATUS[d.status];
   const clean = (t) => t.replace(/^[\p{Extended_Pictographic}\u200d\ufe0f\s]+/u, '');
@@ -129,13 +136,14 @@ function dayCard(m, d) {
     <button class="day-head" aria-expanded="false">
       <span class="date">${d.index === 0 ? '✈️' : d.dm}</span>
       <span class="mid">
-        <span class="dow">${d.index === 0 ? `${d.dm} · ` : ''}יום ${d.dow}${d.index > 0 ? ` · יום ${d.index}` : ''}</span>
+        <span class="dow">${d.index === 0 ? `${d.dm} · ` : ''}יום ${d.dow}${d.index > 0 ? ` · יום ${d.index}` : ''} ${d.fixed ? '<span class="flex fx-fixed">🔒 יום לא גמיש</span>' : '<span class="flex fx-flex">↔ יום גמיש</span>'}</span>
         <span class="ttl">${d.pesach ? '🍷 ' : ''}${d.title}</span>
         <span class="sum">${summary}</span>
       </span>
       ${d.status === 'locked' ? '' : chip(stCls, stLabel)}
     </button>
     <div class="day-body">
+      ${flexLine(d)}
       ${when(d.constraint, `<div class="warn">🚧 ${d.constraint}</div>`)}
       ${when(d.note, `<div class="callout">${d.note}</div>`)}
       ${scheduleList(m, d.schedule)}

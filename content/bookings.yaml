@@ -172,6 +172,7 @@
   status: todo
   budget: attractions
   estimate: 2450
+  dated: true   # כרטיס לתאריך מסוים — היום נעול ברגע שקונים
   summary: ₪2,200–2,700 · בלי Magic Pass עומדים 90 דקות לכל מתקן
   bookBy: { label: "מרץ–אפריל 2027", due: 2027-04-01 }
   days: [2027-04-27]
@@ -199,6 +200,7 @@
   status: todo
   budget: attractions
   estimate: 1500
+  dated: true
   summary: ₪1,150–1,900
   bookBy: { label: "מרץ–אפריל 2027", due: 2027-04-01 }
   days: [2027-04-26]
