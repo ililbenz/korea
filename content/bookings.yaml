@@ -46,7 +46,7 @@
   title: טיסות פנים גימפו ↔ ג׳ג׳ו
   status: todo
   budget: domestic-flights
-  estimate: 3750
+  estimate: 3200
   summary: גימפו → ג׳ג׳ו ב-20.4 · ג׳ג׳ו → גימפו ב-26.4 · 6 נוסעים
   bookBy: { label: "נובמבר–דצמבר 2026", due: 2026-12-31 }
   days: [2027-04-20, 2027-04-26]
