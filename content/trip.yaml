@@ -27,7 +27,7 @@ segments:
     from: 2027-04-15
     to: 2027-04-20
     nights: 5
-    lodging: casa
+    lodging: lala-house
   - id: jeju
     name: ג׳ג׳ו
     short: ג׳ג׳ו
@@ -82,6 +82,8 @@ disqualified:
     why: תור לבייגל
   - name: אקווה פלאנט
     why: גיבוי ליום גשם בלבד
+  - name: MemoryMaison CASA
+    why: בוטלה בדצמבר 2026. עם שישה נוסעים, Lala House נותנת מבנה דומה ב-₪4,448 פחות
 
 # מרחקים מהווילה בג׳ג׳ו (דקות נסיעה)
 jejuDistances:
