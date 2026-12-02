@@ -6,23 +6,24 @@
 # ─────────────────────────────────────────────────────────────
 
 categories:
-  - { id: flights,          label: "טיסות בינלאומיות",              planned: 37225, type: items }
-  - { id: lodging-seoul1,   label: "לינה סיאול פתיחה",              planned: 11697, type: items }
+  - { id: flights,          label: "טיסות בינלאומיות",              planned: 37225, type: items, note: "כולל הכרטיס בביטול. יירד כשההחזר יתקבל" }
+  - { id: lodging-seoul1,   label: "לינה סיאול פתיחה",              planned: 7249, type: items }
   - { id: lodging-jeju,     label: "לינה ג׳ג׳ו",                    planned: 9242,  type: items }
   - { id: lodging-seoul2,   label: "לינה סיאול סיום",               planned: 3613,  type: items }
-  - { id: domestic-flights, label: "טיסות פנים ×2",                 planned: 3750,  type: items }
+  - { id: domestic-flights, label: "טיסות פנים ×2",                 planned: 3200,  type: items }
   - { id: carnival,         label: "קרניבל בג׳ג׳ו, 6 ימים",          planned: 3000,  type: items }
   - { id: pocheon-car,      label: "רכב ליום פוצ׳ון",               planned: 500,   type: items }
   - { id: vans,             label: "ואנים פרטיים (4 מעברים)",        planned: 2500,  type: items }
-  - { id: seoul-transport,  label: "תחבורה בסיאול",                 planned: 2000,  type: envelope }
-  - { id: attractions,      label: "אטרקציות",                      planned: 12000, type: envelope, note: גבוה — החלטה }
-  - { id: food,             label: "אוכל",                          planned: 12000, type: envelope, note: נמוך — החלטה }
+  - { id: seoul-transport,  label: "תחבורה בסיאול",                 planned: 1700,  type: envelope }
+  - { id: attractions,      label: "אטרקציות",                      planned: 10300, type: envelope, note: גבוה — החלטה }
+  - { id: food,             label: "אוכל",                          planned: 10500, type: envelope, note: נמוך — החלטה }
   - { id: matzot,           label: "מצות ויין (מגיעים מהארץ)",       planned: 400,   type: envelope }
-  - { id: shopping,         label: "קניות",                         planned: 4500,  type: envelope }
+  - { id: shopping,         label: "קניות",                         planned: 4000,  type: envelope }
   - { id: fuel,             label: "דלק, אגרות, חניות",              planned: 1000,  type: envelope }
-  - { id: insurance,        label: "ביטוח, רישיון בינלאומי, eSIM",   planned: 2000,  type: envelope }
+  - { id: insurance,        label: "ביטוח, רישיון בינלאומי, eSIM",   planned: 1700,  type: envelope }
 
 controlPoints:
-  - אוכל = ₪800/יום לשבעה = ₪114 לאדם. זו <b>רצפה, לא ממוצע.</b> המנגנון שמחזיק אותה — ארוחת בוקר בבית בכל בוקר.
+  - אוכל = ₪700/יום לשישה = ₪117 לאדם. זו <b>רצפה, לא ממוצע.</b> המנגנון שמחזיק אותה — ארוחת בוקר בבית בכל בוקר.
+  - "אחרי החזר כרטיס ניתאי, הסה״כ יהיה בהערכה ₪90,300–91,200. <!-- TODO: לעדכן לסכום בפועל כשההחזר יתקבל -->"
   - כל <b>₪200/יום</b> מעל התכנון = <b>₪3,000</b> לטיול.
   - "אטרקציות ב-₪12,000 ריאליות: לוטה וורלד + Magic Pass ₪2,200–2,700 · סדנת בישול ₪1,150–1,900 · ג׳יפים ₪820–1,370 · 9.81 כ-₪950."

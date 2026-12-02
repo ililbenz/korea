@@ -13,10 +13,10 @@ end: 2027-04-29          # יום הטיסה הביתה
 fieldDays: 15            # 15–29.4 בשטח
 
 travelers:
-  count: 7
-  summary: שתי אמהות + 5 ילדים
-  kidsAges: [7.5, 9, 11.5, 11.5, 15.5]   # בזמן הטיול. 9 = הבת היחידה
-  airbnbNote: באיירבנב הבכור נחשב מבוגר — 3 מבוגרים + 4 ילדים
+  count: 6
+  summary: שתי אמהות + 4 ילדים
+  kidsAges: [7.5, 9, 11.5, 11.5]   # בזמן הטיול. 9 = הבת היחידה
+  airbnbNote: "באיירבנב: 2 מבוגרות + 4 ילדים"
   language: הילדים לא דוברים אנגלית — סיורים מודרכים רק בעברית, אחרת עצמאי
 
 # שלושת מקטעי הלינה. lodging = מזהה מתוך bookings.yaml
@@ -27,7 +27,7 @@ segments:
     from: 2027-04-15
     to: 2027-04-20
     nights: 5
-    lodging: casa
+    lodging: lala-house
   - id: jeju
     name: ג׳ג׳ו
     short: ג׳ג׳ו
@@ -82,6 +82,8 @@ disqualified:
     why: תור לבייגל
   - name: אקווה פלאנט
     why: גיבוי ליום גשם בלבד
+  - name: MemoryMaison CASA
+    why: בוטלה בדצמבר 2026. עם שישה נוסעים, Lala House נותנת מבנה דומה ב-₪4,448 פחות
 
 # מרחקים מהווילה בג׳ג׳ו (דקות נסיעה)
 jejuDistances:
